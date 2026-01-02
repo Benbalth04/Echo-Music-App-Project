@@ -1,0 +1,11 @@
+fastapi
+pydantic
+uvicorn
+sqlalchemy
+slowapi
+requests
+pyjwt
+psycopg2
+APScheduler
+redis
+pytz

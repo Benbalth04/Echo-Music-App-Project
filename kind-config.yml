@@ -1,0 +1,19 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: infs-3208-project
+nodes: 
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 8080
+        hostPort: 8080
+        protocol: TCP 
+      - containerPort: 5173
+        hostPort: 5173
+        protocol: TCP
+  - role: worker # Website and gateway
+  - role: worker # Microservices
+  - role: worker # Postgres and Redis
+
+networking: 
+  apiServerAddress: "0.0.0.0"
+  apiServerPort: 6443

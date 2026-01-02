@@ -1,0 +1,9 @@
+fastapi
+pydantic
+uvicorn
+psycopg2
+firebase-admin
+slowapi
+sqlalchemy
+pyjwt
+redis

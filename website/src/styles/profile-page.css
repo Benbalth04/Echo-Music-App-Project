@@ -1,0 +1,144 @@
+@import './global.css';
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  font-family: var(--font-family);
+  color: var(--secondary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+}
+
+#root {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  font-family: var(--font-family);
+  color: var(--secondary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+}
+
+#profileContainer {
+  text-align: center;
+  background-color: var(--surface);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  width: 90%;
+  max-width: 500px;
+  box-shadow: var(--shadow-lg);
+}
+
+#userIcon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: white;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-md);
+  text-transform: uppercase;
+}
+
+#spotifySection {
+  margin-top: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#spotifyLogo {
+  max-width: 120px;
+  width: 60%;
+  height: auto;
+  margin: 0 auto var(--spacing-sm);
+  display: block;
+}
+
+#spotifyStatus {
+  margin-bottom: var(--spacing-md);
+  font-size: 1rem;
+}
+
+#spotifyButton {
+  background-color: var(--spotify-green);
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius-md);
+  color: white;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: background-color var(--transition-normal);
+}
+
+#spotifyButton:hover {
+  background-color: var(--spotify-green-hover);
+}
+
+#spotifyButton.revoke {
+  background-color: var(--error-color);
+}
+
+#spotifyButton.revoke:hover {
+  background-color: var(--error-hover);
+}
+
+#homeButton {
+  background-color: var(--primary);
+  margin-top: 0.8rem;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius-md);
+  color: white;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: background-color var(--transition-normal);
+}
+
+#homeButton:hover {
+  background-color: var(--primary-hover);
+}
+
+#signOutButton {
+  background-color: var(--secondary);
+  margin-top: 0.8rem;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius-md);
+  color: var(--primary);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: background-color var(--transition-normal);
+}
+
+#signOutButton:hover {
+  background-color: var(--secondary-light);
+}
+
+#goSpotify {
+  background-color: var(--primary);
+  color: white;
+}
+
+#goSpotify:hover {
+  background-color: var(--primary-hover);
+}
+
+#skipSpotify {
+  background-color: var(--secondary);
+  color: var(--primary);
+}
+
+#skipSpotify:hover {
+  background-color: var(--secondary-light);
+}

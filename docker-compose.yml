@@ -1,0 +1,171 @@
+version: "1.0"
+
+services:
+  postgres:
+    build: ./data/postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./data/postgres:/docker-entrypoint-initdb.d/
+    networks:
+      - backend
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+    networks:
+      - backend
+
+  auth-service:
+    build: ./services/auth-service
+    restart: always
+    depends_on:
+      - postgres
+    environment:
+      SERVICE_NAME: auth-service
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET}
+      SPOTIFY_REDIRECT_URL: ${SPOTIFY_REDIRECT_URL}
+      SPOTIFY_SCOPES: ${SPOTIFY_SCOPES}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ALGORITHM: ${JWT_ALGORITHM}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES}
+    networks:
+      - backend
+
+  leaderboard-service:
+    build: ./services/leaderboard-service
+    restart: always
+    depends_on:
+      - vote-service
+      - postgres
+      - redis
+      - auth-service
+    environment:
+      SERVICE_NAME: leaderboard-service
+      REDIS_URL: ${REDIS_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ALGORITHM: ${JWT_ALGORITHM}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES}
+    networks:
+      - backend
+
+  prompt-service:
+    build: ./services/prompt-service
+    restart: always
+    depends_on:
+      - postgres
+      - redis
+      - auth-service
+    environment:
+      SERVICE_NAME: prompt-service
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ALGORITHM: ${JWT_ALGORITHM}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES}
+    networks:
+      - backend
+
+  search-service:
+    build: ./services/search-service
+    restart: always
+    depends_on:
+      - vote-service
+      - postgres
+      - redis
+      - auth-service
+    environment:
+      SERVICE_NAME: search-service
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ALGORITHM: ${JWT_ALGORITHM}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES}
+    networks:
+      - backend
+
+  scheduler-service:
+    build: ./services/scheduler-service
+    restart: always
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      SERVICE_NAME: scheduler-service
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ALGORITHM: ${JWT_ALGORITHM}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES}
+    networks:
+      - backend
+
+  vote-service:
+    build: ./services/vote-service
+    restart: always
+    depends_on:
+      - auth-service
+      - postgres
+      - redis
+    environment:
+      SERVICE_NAME: vote-service
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ALGORITHM: ${JWT_ALGORITHM}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES}
+    networks:
+      - backend
+
+  broadcast-service:
+    build: ./services/broadcast-service
+    restart: always
+    depends_on:
+      - redis
+    environment:
+      SERVICE_NAME: broadcast-service
+      REDIS_URL: ${REDIS_URL}
+    networks:
+      - backend
+
+  gateway:
+    build: ./gateway
+    restart: always
+    depends_on:
+      - auth-service
+      - vote-service
+      - prompt-service
+      - leaderboard-service
+      - search-service
+      - broadcast-service
+    ports:
+      - "8080:80"
+    networks:
+      - backend
+
+  website:
+    build:
+      context: ./website
+      dockerfile: Dockerfile
+    restart: always
+    working_dir: /app
+    depends_on:
+      - gateway
+      - broadcast-service
+    ports:
+      - "5173:5173"
+    command: npm run dev -- --host 0.0.0.0
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  pg_data:

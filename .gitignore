@@ -1,0 +1,4 @@
+__pycache__/
+k8s/
+**/firebaseServiceAccountKey.json*
+.env

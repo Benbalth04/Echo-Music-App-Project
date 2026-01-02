@@ -1,0 +1,9 @@
+fastapi
+pydantic
+uvicorn
+sqlalchemy
+slowapi
+requests
+pyjwt
+psycopg2
+redis
